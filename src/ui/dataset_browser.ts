@@ -68,7 +68,6 @@ const DEFAULT_DATASET_BROWSER_PANEL_LOCATION: SidePanelLocation = {
   ...DEFAULT_SIDE_PANEL_LOCATION,
   side: "left",
   row: 1,
-  visible: true,
 };
 
 // Maximum number of children shown for a single directory.

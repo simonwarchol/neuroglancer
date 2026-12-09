@@ -62,6 +62,13 @@ export function setupDefaultViewer(options?: Partial<MinimalViewerOptions>) {
     }),
   );
   hashBinding.updateFromUrlHash();
+  // Browsing a folder is the main way to add data in this fork, so open the
+  // dataset browser when the viewer starts without layers. (It is hidden by
+  // default otherwise, so that it never takes space from the data panels in
+  // embedded or Python-controlled viewers.)
+  if (viewer.layerManager.managedLayers.length === 0) {
+    viewer.datasetBrowserState.location.visible = true;
+  }
   viewer.registerDisposer(bindTitle(viewer.title));
 
   bindDefaultCopyHandler(viewer);
