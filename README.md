@@ -16,17 +16,19 @@ This is not an official Google product.
 
 # This fork: browse and share zarr datasets from a local folder
 
-This fork adds a **Dataset browser** panel (folder icon in the top bar) and a
+This fork adds a **file browser** panel (folder icon in the top bar) and a
 [`folder://` key-value store](src/kvstore/folder/index.rst) for viewing zarr
 datasets that live in a local directory or on a mounted file server, with no
 data server required.
 
-- **Open local folder…** uses Chrome's directory picker. The panel shows the
-  zarr hierarchy (zarr v2/v3 arrays and groups, OME-Zarr images, labels, plates
-  and wells). Click **+** (or double-click) to add an item as a layer.
-- **Sharing:** copy the viewer URL. Sources are recorded as
-  `folder://<folder-name>/...`, so anyone with access to the same folder can open
-  the link; they are prompted to open the folder, and the layers then load.
+- **Open folder…** uses Chrome's directory picker. The panel lists the folders
+  and datasets (zarr v2/v3 arrays, OME-Zarr images and labels) in the current
+  folder: click a folder to open it, and click a dataset to show it. If the
+  folder you open is itself a dataset, it is shown right away.
+- **Sharing:** copy the viewer URL. It records the folder you are browsing and
+  the data sources as `folder://<folder-name>/...`, so anyone with access to the
+  same folder can open the link: they are asked to open the folder, and then see
+  the same view and the same place in the folder.
 - Opened folders are remembered by the browser and can be reconnected with one
   click on later visits.
 

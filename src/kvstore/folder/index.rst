@@ -21,8 +21,8 @@ directory named :file:`MyShare`).
 Opening folders
 ---------------
 
-Folders are opened from the *Dataset browser* panel (folder icon in the top bar)
-with :guilabel:`Open local folder…`. The browser remembers opened folders; on a
+Folders are opened from the *Files* panel (folder icon in the top bar) with
+:guilabel:`Open folder…`. The browser remembers opened folders; on a
 later visit, click the folder to grant read access again (Chrome skips this step
 if the user chose *Allow on every visit*).
 

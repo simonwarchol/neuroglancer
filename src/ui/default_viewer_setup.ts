@@ -35,7 +35,12 @@ declare let NEUROGLANCER_DEFAULT_STATE_FRAGMENT: string | undefined;
  * Sets up the default neuroglancer viewer.
  */
 export function setupDefaultViewer(options?: Partial<MinimalViewerOptions>) {
-  const viewer = ((<any>window).viewer = makeDefaultViewer(options));
+  const viewer = ((<any>window).viewer = makeDefaultViewer({
+    // Data is added from the file browser in this fork, so don't open the
+    // layer side panel with an empty "new layer" when there are no layers.
+    showLayerDialog: false,
+    ...options,
+  }));
   setDefaultInputEventBindings(viewer.inputEventBindings);
 
   const hashBinding = viewer.registerDisposer(
@@ -63,7 +68,7 @@ export function setupDefaultViewer(options?: Partial<MinimalViewerOptions>) {
   );
   hashBinding.updateFromUrlHash();
   // Browsing a folder is the main way to add data in this fork, so open the
-  // dataset browser when the viewer starts without layers. (It is hidden by
+  // file browser when the viewer starts without layers. (It is hidden by
   // default otherwise, so that it never takes space from the data panels in
   // embedded or Python-controlled viewers.)
   if (viewer.layerManager.managedLayers.length === 0) {

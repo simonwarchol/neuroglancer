@@ -174,8 +174,8 @@ export class ViewerChrome extends RefCounted {
         new CheckboxIcon(datasetBrowserState.location.watchableVisible, {
           svg: svg_folder,
           backgroundScheme: "dark",
-          enableTitle: "Show dataset browser",
-          disableTitle: "Hide dataset browser",
+          enableTitle: "Show file browser",
+          disableTitle: "Hide file browser",
         }),
       );
       this.registerDisposer(

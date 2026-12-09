@@ -23,190 +23,159 @@
   flex-direction: column;
   font-family: sans-serif;
   font-size: 10pt;
-  gap: 4px;
+  gap: 6px;
+  padding: 4px 0px;
 }
 
-.neuroglancer-dataset-browser-toolbar {
-  display: flex;
-  flex-direction: row;
-  gap: 4px;
+.neuroglancer-dataset-browser-open-folder {
+  margin: 0px 4px;
 }
 
-.neuroglancer-dataset-browser-toolbar > button {
-  flex: 1;
-}
-
-.neuroglancer-dataset-browser-requests:empty,
-.neuroglancer-dataset-browser-folders:empty {
+.neuroglancer-dataset-browser-requests:empty {
   display: none;
 }
 
 .neuroglancer-dataset-browser-request {
-  background-color: #4a3b00;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0px 4px 4px;
+  padding: 8px;
   border: 1px solid #a88a00;
-  border-radius: 3px;
-  padding: 4px;
-  margin-bottom: 2px;
+  border-radius: 4px;
+  background-color: #3d3200;
 }
 
-.neuroglancer-dataset-browser-request > button {
-  margin-left: 4px;
+.neuroglancer-dataset-browser-request-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
 }
 
-.neuroglancer-dataset-browser-folders {
+.neuroglancer-dataset-browser-path {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 4px;
+  padding: 0px 6px;
+  color: #ccc;
 }
 
-.neuroglancer-dataset-browser-folder {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 4px;
-  padding: 1px 6px;
-  border-radius: 10px;
-  background-color: #2a4a6a;
+.neuroglancer-dataset-browser-separator {
+  color: #777;
+}
+
+.neuroglancer-dataset-browser-crumb {
+  overflow-wrap: anywhere;
+}
+
+.neuroglancer-dataset-browser-crumb:last-child {
+  color: #fff;
+  font-weight: bold;
+}
+
+.neuroglancer-dataset-browser-crumb-link {
   cursor: pointer;
-  user-select: none;
 }
 
-.neuroglancer-dataset-browser-folder[data-state="disconnected"] {
-  background-color: #444;
-  color: #bbb;
-}
-
-.neuroglancer-dataset-browser-folder:hover {
-  filter: brightness(1.3);
-}
-
-.neuroglancer-dataset-browser-forget {
-  color: #aaa;
-}
-
-.neuroglancer-dataset-browser-forget:hover {
+.neuroglancer-dataset-browser-crumb-link:hover {
   color: #fff;
+  text-decoration: underline;
 }
 
-.neuroglancer-dataset-browser-root {
-  background-color: #333;
-  color: #fff;
-  border: 0px;
-  font-family: monospace;
-  padding: 2px;
-}
-
-.neuroglancer-dataset-browser-tree {
+.neuroglancer-dataset-browser-list {
   flex: 1;
   flex-basis: 0px;
   min-height: 0px;
   overflow: auto;
 }
 
-.neuroglancer-dataset-browser-row {
+.neuroglancer-dataset-browser-entry {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
-  gap: 2px;
-  padding-top: 2px;
-  padding-bottom: 2px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  color: #888;
   cursor: default;
   user-select: none;
 }
 
-.neuroglancer-dataset-browser-row:hover {
+.neuroglancer-dataset-browser-entry[data-type] {
+  color: #ddd;
+  cursor: pointer;
+}
+
+.neuroglancer-dataset-browser-entry[data-type]:hover {
   background-color: #333;
 }
 
-.neuroglancer-dataset-browser-toggle {
+.neuroglancer-dataset-browser-entry[data-state="disconnected"] {
+  color: #999;
+}
+
+.neuroglancer-dataset-browser-icon {
   flex: 0 0 auto;
-  width: 1em;
-  text-align: center;
+  display: flex;
+  width: 14px;
+  height: 14px;
+}
+
+.neuroglancer-dataset-browser-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.neuroglancer-dataset-browser-entry[data-type="folder"]
+  .neuroglancer-dataset-browser-icon {
+  color: #8ab4f8;
+}
+
+.neuroglancer-dataset-browser-entry[data-type="dataset"]
+  .neuroglancer-dataset-browser-icon {
   color: #aaa;
 }
 
-.neuroglancer-dataset-browser-main {
+.neuroglancer-dataset-browser-name {
   flex: 1;
   min-width: 0px;
-}
-
-.neuroglancer-dataset-browser-line {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.neuroglancer-dataset-browser-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.neuroglancer-dataset-browser-openable .neuroglancer-dataset-browser-name {
-  font-weight: bold;
+.neuroglancer-dataset-browser-shown {
+  background-color: #1d3550;
 }
 
-.neuroglancer-dataset-browser-kind {
+.neuroglancer-dataset-browser-shown .neuroglancer-dataset-browser-icon {
+  color: #8ab4f8 !important;
+}
+
+.neuroglancer-dataset-browser-open,
+.neuroglancer-dataset-browser-forget {
   flex: 0 0 auto;
-  font-size: 8pt;
-  padding: 0px 4px;
-  border-radius: 3px;
-  background-color: #3a3a3a;
-  color: #ccc;
-  white-space: nowrap;
 }
 
-.neuroglancer-dataset-browser-kind[data-kind="directory"] {
-  background-color: transparent;
-  color: #888;
+.neuroglancer-dataset-browser-forget {
+  visibility: hidden;
 }
 
-.neuroglancer-dataset-browser-kind[data-kind="ome-image"],
-.neuroglancer-dataset-browser-kind[data-kind="zarr-array"] {
-  background-color: #1f5130;
-  color: #cfc;
-}
-
-.neuroglancer-dataset-browser-kind[data-kind="ome-label-image"] {
-  background-color: #5a2f5f;
-  color: #fcf;
-}
-
-.neuroglancer-dataset-browser-details {
-  font-size: 8pt;
-  color: #999;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.neuroglancer-dataset-browser-details:empty {
-  display: none;
-}
-
-.neuroglancer-dataset-browser-add {
-  flex: 0 0 auto;
+.neuroglancer-dataset-browser-entry:hover .neuroglancer-dataset-browser-forget {
+  visibility: visible;
 }
 
 .neuroglancer-dataset-browser-message {
   color: #999;
-  font-style: italic;
-  padding: 2px 4px;
+  padding: 2px 6px;
 }
 
 .neuroglancer-dataset-browser-error {
   color: #f88;
-}
-
-.neuroglancer-dataset-browser-kind.neuroglancer-dataset-browser-error {
-  background-color: #5a1f1f;
-}
-
-.neuroglancer-dataset-browser-footer {
-  font-size: 8pt;
-  color: #888;
-  border-top: 1px solid #333;
-  padding-top: 4px;
 }
