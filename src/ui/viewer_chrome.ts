@@ -16,6 +16,7 @@
 
 import svg_camera from "ikonate/icons/camera.svg?raw";
 import svg_controls_alt from "ikonate/icons/controls-alt.svg?raw";
+import svg_folder from "ikonate/icons/folder.svg?raw";
 import svg_layers from "ikonate/icons/layers.svg?raw";
 import svg_list from "ikonate/icons/list.svg?raw";
 import svg_settings from "ikonate/icons/settings.svg?raw";
@@ -23,6 +24,10 @@ import { StateShare, stateShareEnabled } from "#src/datasource/state_share.js";
 import { InputEventBindingHelpDialog } from "#src/help/input_event_bindings.js";
 import { ElementVisibilityFromTrackableBoolean } from "#src/trackable_boolean.js";
 import { makeDerivedWatchableValue } from "#src/trackable_value.js";
+import {
+  DatasetBrowserPanel,
+  LocalFolderRequestPrompt,
+} from "#src/ui/dataset_browser.js";
 import {
   LayerArchiveCountWidget,
   LayerListPanel,
@@ -161,6 +166,25 @@ export class ViewerChrome extends RefCounted {
         ),
       );
       topRow.appendChild(button);
+    }
+
+    {
+      const { datasetBrowserState } = viewer;
+      const button = this.registerDisposer(
+        new CheckboxIcon(datasetBrowserState.location.watchableVisible, {
+          svg: svg_folder,
+          backgroundScheme: "dark",
+          enableTitle: "Show dataset browser",
+          disableTitle: "Hide dataset browser",
+        }),
+      );
+      this.registerDisposer(
+        new ElementVisibilityFromTrackableBoolean(
+          viewer.uiControlVisibility.showDatasetBrowserButton,
+          button.element,
+        ),
+      );
+      topRow.appendChild(button.element);
     }
 
     {
@@ -347,6 +371,22 @@ export class ViewerChrome extends RefCounted {
             viewer.uiControlVisibility.showLayerPanel,
           ),
       }),
+    );
+    this.registerDisposer(
+      this.sidePanelManager.registerPanel({
+        location: viewer.datasetBrowserState.location,
+        makePanel: () =>
+          new DatasetBrowserPanel(
+            this.sidePanelManager,
+            viewer.datasetBrowserState,
+            viewer,
+          ),
+      }),
+    );
+    this.registerDisposer(
+      new LocalFolderRequestPrompt(
+        viewer.datasetBrowserState.location.watchableVisible,
+      ),
     );
     this.registerDisposer(
       new LayerSidePanelManager(

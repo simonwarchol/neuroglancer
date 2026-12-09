@@ -335,6 +335,9 @@ class ConfigState(JsonObjectWrapper):
     show_tool_palette_button = showToolPaletteButton = wrapped_property(
         "showToolPaletteButton", optional(bool, True)
     )
+    show_dataset_browser_button = showDatasetBrowserButton = wrapped_property(
+        "showDatasetBrowserButton", optional(bool, True)
+    )
     show_layer_list_panel_button = showLayerListPanelButton = wrapped_property(
         "showLayerListPanelButton", optional(bool, True)
     )

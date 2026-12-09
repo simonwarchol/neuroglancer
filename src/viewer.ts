@@ -73,6 +73,7 @@ import {
 } from "#src/trackable_value.js";
 import { CommandCatalog } from "#src/ui/command_catalog.js";
 import { CommandRegistry } from "#src/ui/command_registry.js";
+import { DatasetBrowserPanelState } from "#src/ui/dataset_browser.js";
 import { LayerListPanelState } from "#src/ui/layer_list_panel.js";
 import { setupPositionDropHandlers } from "#src/ui/position_drag_and_drop.js";
 import { ScreenshotDialog } from "#src/ui/screenshot_menu.js";
@@ -138,6 +139,7 @@ export const VIEWER_TOP_ROW_CONFIG_OPTIONS = [
   "showEditStateButton",
   "showScreenshotButton",
   "showToolPaletteButton",
+  "showDatasetBrowserButton",
   "showLayerListPanelButton",
   "showSelectionPanelButton",
   "showLayerSidePanelButton",
@@ -313,6 +315,7 @@ export class TrackableViewerState extends CompoundTrackable {
     this.add("settingsPanel", viewer.settingsPanelState);
     this.add("selection", viewer.selectionDetailsState);
     this.add("layerListPanel", viewer.layerListPanelState);
+    this.add("datasetBrowser", viewer.datasetBrowserState);
     this.add("partialViewport", viewer.partialViewport);
     this.add("selectedStateServer", viewer.selectedStateServer);
     this.add("toolBindings", viewer.toolBinder);
@@ -489,6 +492,7 @@ export class Viewer extends RefCounted implements ViewerState {
   );
   selectedStateServer = new TrackableValue<string>("", verifyString);
   layerListPanelState = new LayerListPanelState();
+  datasetBrowserState = new DatasetBrowserPanelState();
 
   resetInitiated = new NullarySignal();
 
@@ -852,6 +856,10 @@ export class Viewer extends RefCounted implements ViewerState {
     });
     this.bindAction("toggle-selection-details-panel", () => {
       const { location } = this.selectionDetailsState;
+      location.visible = !location.visible;
+    });
+    this.bindAction("toggle-dataset-browser", () => {
+      const { location } = this.datasetBrowserState;
       location.visible = !location.visible;
     });
     this.bindAction("toggle-settings-panel", () => {

@@ -12,6 +12,41 @@ Refer to the documentation website at https://neuroglancer-docs.web.app for more
 
 This is not an official Google product.
 
+# This fork: browse and share zarr datasets from a local folder
+
+This fork adds a **Dataset browser** panel (folder icon in the top bar) and a
+[`folder://` key-value store](src/kvstore/folder/index.rst) for viewing zarr
+datasets that live in a local directory or on a mounted file server, with no
+data server required.
+
+- **Open local folder…** uses Chrome's directory picker. The panel shows the
+  zarr hierarchy (zarr v2/v3 arrays and groups, OME-Zarr images, labels, plates
+  and wells). Click **+** (or double-click) to add an item as a layer.
+- **Sharing:** copy the viewer URL. Sources are recorded as
+  `folder://<folder-name>/...`, so anyone with access to the same folder can open
+  the link; they are prompted to open the folder, and the layers then load.
+- Opened folders are remembered by the browser and can be reconnected with one
+  click on later visits.
+
+Requirements: Chrome or Edge, and the viewer must be served from `https://` or
+`http://localhost` (not opened as a `file://` page). To run it locally:
+
+```shell
+npm install
+npm run build
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist/client
+```
+
+Then open <http://localhost:8080/>. The `dist/client` directory can also be
+hosted on any static HTTPS host; the data itself never leaves the user's
+machine.
+
+**Hosting on GitHub Pages:** the [Pages workflow](.github/workflows/pages.yml)
+builds the viewer and publishes it on every push to `master` (or when run
+manually from the Actions tab). In the fork, set **Settings → Pages → Build and
+deployment → Source** to **GitHub Actions** once; the viewer is then served at
+`https://<user>.github.io/<repo>/`.
+
 # Getting started
 
 A live demo is hosted at <https://neuroglancer-demo.appspot.com>. (The prior link opens the viewer without any preloaded dataset.) Use the viewer links below to open the viewer preloaded with an example dataset.

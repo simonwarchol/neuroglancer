@@ -71,6 +71,7 @@ Root key-value stores directly access a storage mechanism.
    http/index
    gcs/index
    s3/index
+   folder/index
 
 .. _kvstore-adapters:
 

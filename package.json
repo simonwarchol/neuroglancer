@@ -386,6 +386,18 @@
       "neuroglancer/kvstore/byte_range:disabled": "./src/util/false.ts",
       "default": "./src/kvstore/byte_range/register.ts"
     },
+    "#kvstore/folder/register_frontend": {
+      "neuroglancer/kvstore/folder:enabled": "./src/kvstore/folder/register_frontend.ts",
+      "neuroglancer/kvstore:none_by_default": "./src/util/false.ts",
+      "neuroglancer/kvstore/folder:disabled": "./src/util/false.ts",
+      "default": "./src/kvstore/folder/register_frontend.ts"
+    },
+    "#kvstore/folder/register_backend": {
+      "neuroglancer/kvstore/folder:enabled": "./src/kvstore/folder/register_backend.ts",
+      "neuroglancer/kvstore:none_by_default": "./src/util/false.ts",
+      "neuroglancer/kvstore/folder:disabled": "./src/util/false.ts",
+      "default": "./src/kvstore/folder/register_backend.ts"
+    },
     "#kvstore/gcs/register": {
       "neuroglancer/kvstore/gcs:enabled": "./src/kvstore/gcs/register.ts",
       "neuroglancer/kvstore:none_by_default": "./src/util/false.ts",
